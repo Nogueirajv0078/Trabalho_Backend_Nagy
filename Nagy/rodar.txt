@@ -1,0 +1,22 @@
+Terminal 1 — auth_service
+Diretório: expense-control\auth_service
+cd expense-control\auth_servicepython -m venv .venv.\.venv\Scripts\Activate.ps1pip install -r requirements.txtpython app.py
+
+Terminal 2 — transactions_service
+Diretório: expense-control\transactions_service
+cd expense-control\transactions_servicepython -m venv .venv.\.venv\Scripts\Activate.ps1pip install -r requirements.txt# opcional (popular dados exemplo)python seed.pypython app.py
+
+Terminal 3 — reports_service
+Diretório: expense-control\reports_service
+cd expense-control\reports_servicepython -m venv .venv.\.venv\Scripts\Activate.ps1pip install -r requirements.txt$env:TRANSACTIONS_URL="http://localhost:5002"   # ou crie um .env com esta linhapython app.py
+
+Terminal 4 — frontend
+Diretório: expense-control\frontend
+cd expense-control\frontendpython -m venv .venv.\.venv\Scripts\Activate.ps1pip install -r requirements.txt$env:AUTH_URL="http://localhost:5001"$env:TX_URL="http://localhost:5002"$env:REPORTS_URL="http://localhost:5003"# opcional:# $env:SECRET_KEY="change-me-dev"python app.py
+
+
+Acessar a aplicação
+Navegue para: http://localhost:5000
+
+Observações:
+Se preferir, em vez de definir variáveis no PowerShell, crie um arquivo .env em reports_service (com TRANSACTIONS_URL=...) e outro em frontend (com AUTH_URL, TX_URL, REPORTS_URL, SECRET_KEY). Os serviços já carregam .env automaticamente.
